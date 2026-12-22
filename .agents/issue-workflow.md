@@ -1,7 +1,7 @@
 ---
 format: 1
 repo:
-  check: node scripts/check-versions.mjs && npx --yes markdownlint-cli2@0.17.2 && claude plugin validate . --strict && claude plugin validate .claude-plugin/plugin.json --strict
+  check: node scripts/check-versions.mjs && pnpm dlx markdownlint-cli2@0.17.2 && claude plugin validate . --strict && claude plugin validate .claude-plugin/plugin.json --strict
   merge: merge
   review:
     by: claude
