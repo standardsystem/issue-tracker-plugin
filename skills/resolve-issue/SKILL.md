@@ -3,12 +3,12 @@ name: resolve-issue
 description: STANDARD Issue Tracker の課題を1件、着手の確認から、実装、PR、レビューと対応、マージ、公開、本番での確認、完了までの手順で解決する。「課題を解決して」「PROJ-12 を対応して」と頼まれたとき、または /resolve-issue <課題キー> で呼ばれたときに使う。
 argument-hint: <課題キー>
 metadata:
-  version: 0.15.0
+  version: 0.15.1
 ---
 
 # 課題を解決する
 
-このスキルの版: 0.15.0
+このスキルの版: 0.15.1
 
 引数は課題キー（例: `PROJ-12`）: `$ARGUMENTS`
 複数件をまとめて解決するときは `/resolve-issues` を使う。
@@ -94,6 +94,8 @@ metadata:
 - 既定のブランチ: `gh repo view --json defaultBranchRef` で調べる。以下では main と書く。
 - 課題の PR: `gh pr list --search '"<課題キー>"' --state all --json number,title,body,headRefName,state,url` で探す。課題キーは引用符で囲む（囲まないと、GitHub の検索がキーを語に分け、ほかの課題の PR にも当たる）。
   返った PR のうち、タイトル・本文・ブランチ名に課題キーがそのまま含まれる（直後に数字が続かない。`PROJ-1` は `PROJ-12` に当たらない）ものだけを使う。
+  ただし、課題キーが本文にしか無く、タイトルかブランチ名に、同じプロジェクトのほかの課題のキーがある PR は使わない。ほかの課題の PR が、この課題に触れているだけだからである。
+  タイトルにもブランチ名にも、同じプロジェクトの課題のキーが無い PR は、どの課題のものか分からないので、本文だけに課題キーがあっても使う。
 
 ### 設定のファイルを読む場所
 
