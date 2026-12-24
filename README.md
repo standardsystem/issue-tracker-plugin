@@ -11,6 +11,9 @@ STANDARD Issue Tracker の課題を、Claude Code が着手から完了まで解
   ほかに同じ名前のスキルが無ければ、`/resolve-issue` でも呼べます。「PROJ-12 を解決して」のように頼んでも使われます。
 - `/issue-tracker:resolve-issues [課題キー…]`: 複数の課題を、`resolve-issue` の手順で1件ずつ解決する。
   承認や利用者の判断が要るところに来た課題は、そこで止めて次の課題へ進み、最後に承認と判断をまとめて求める。
+- `/issue-tracker:resolve-issues --unattended [--max <件数>]`: 定期起動のように、答える人がいないときに使う。課題を自分で選び、聞かずに 1 回分を終え、最後に結果を JSON で出す。
+  選んでよい課題は、設定のファイルの `## 無人で扱う課題` に書く。無ければ何もしない。公開はしない（[ADR 0016](docs/adr/0016-unattended-run.md)）。
+  例: `claude -p "/issue-tracker:resolve-issues --unattended --max 2"`。許すツールとコマンドは、起動する側で絞る。
 
 ## 使うために要るもの
 
@@ -143,6 +146,7 @@ claude plugin install issue-tracker@issue-tracker-plugin --scope project
 - [ADR 0013: 手元のリポジトリの設定のファイルは、既定のブランチのものを読む](docs/adr/0013-read-settings-from-default-branch.md)
 - [ADR 0014: レビューの設定を直したあと、既定のブランチに入るのを待つのは、GitHub から読んだ正本のときだけにする](docs/adr/0014-wait-only-for-canonical-read-from-github.md)
 - [ADR 0015: `止まった` で答えを待つ間は課題に判断待ちの印を付け、続けるときに外す](docs/adr/0015-decision-wait-while-stopped.md)
+- [ADR 0016: 無人の実行は引数で指定し、選んでよい課題はプロジェクトが決め、聞く場面では外すか止める](docs/adr/0016-unattended-run.md)
 
 ## ライセンス
 

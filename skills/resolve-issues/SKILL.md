@@ -1,20 +1,23 @@
 ---
 name: resolve-issues
 description: STANDARD Issue Tracker の課題を複数件、resolve-issue の手順で1件ずつ順に解決する。承認や利用者の判断が要る課題はそこで止めて次へ進み、最後に承認と判断をまとめて求める。「課題をまとめて解決して」「着手できる課題を片付けて」と頼まれたとき、または /resolve-issues で呼ばれたときに使う。
-argument-hint: "[課題キー…]"
+argument-hint: "[--unattended [--max 件数]] [課題キー…]"
 metadata:
-  version: 0.14.0
+  version: 0.15.0
 ---
 
 # 課題をまとめて解決する
 
-このスキルの版: 0.14.0
+このスキルの版: 0.15.0
 
 引数は、課題キーを空白かカンマで区切って並べたもの（例: `PROJ-12 PROJ-15`）。無ければ、候補を出して利用者に選んでもらう: `$ARGUMENTS`
 
 1件ごとの手順は `${CLAUDE_PLUGIN_ROOT}/skills/resolve-issue/SKILL.md`（以下 resolve-issue）に従う。最初に全文を読む。
 このスキルで決めるのは、複数件を扱うときのことだけである: 対象の選び方、順番、止めた課題の扱い、最後のまとめ。
 1回で扱うのは、利用者の指示が無ければ 5 件までとする。
+
+引数に `--unattended` があれば、無人で動かす指定である。先に [references/unattended.md](references/unattended.md) の全文を読み、それに従う（以下の章と食い違うところは、そちらを優先する）。
+`--unattended` が無ければ、その文書は使わない。`--max` は `--unattended` と一緒のときだけ使える。
 
 ## いつも守ること
 
