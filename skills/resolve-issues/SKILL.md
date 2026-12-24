@@ -17,7 +17,7 @@ metadata:
 1回で扱うのは、利用者の指示が無ければ 5 件までとする。
 
 引数に `--unattended` があれば、無人で動かす指定である。先に [references/unattended.md](references/unattended.md) の全文を読み、それに従う（以下の章と食い違うところは、そちらを優先する）。
-`--unattended` が無ければ、その文書は使わない。`--max` は `--unattended` と一緒のときだけ使える。
+`--unattended` が無ければ、その文書は使わない。`--max` だけが渡されたら、`--unattended` と一緒のときだけ使えることを利用者に伝え、`--max` とその値を除いて、ふつうに進める。
 
 ## いつも守ること
 
