@@ -3,12 +3,12 @@ name: resolve-issue
 description: STANDARD Issue Tracker の課題を1件、着手の確認から、実装、PR、レビューと対応、マージ、公開、本番での確認、完了までの手順で解決する。「課題を解決して」「PROJ-12 を対応して」と頼まれたとき、または /resolve-issue <課題キー> で呼ばれたときに使う。
 argument-hint: <課題キー>
 metadata:
-  version: 0.14.0
+  version: 0.15.0
 ---
 
 # 課題を解決する
 
-このスキルの版: 0.14.0
+このスキルの版: 0.15.0
 
 引数は課題キー（例: `PROJ-12`）: `$ARGUMENTS`
 複数件をまとめて解決するときは `/resolve-issues` を使う。
